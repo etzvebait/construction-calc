@@ -1,0 +1,42 @@
+{
+  "name": "Construction Calc",
+  "short_name": "Calc",
+  "description": "Professional construction calculator for framers, roofers, and builders",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1f2e",
+  "theme_color": "#1a1f2e",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Stud Spacing",
+      "url": "/framing/studs",
+      "description": "Calculate stud spacing and count"
+    },
+    {
+      "name": "Stair Calculator",
+      "url": "/stairs",
+      "description": "Calculate stair risers and stringers"
+    },
+    {
+      "name": "Roof Pitch",
+      "url": "/roofing/pitch",
+      "description": "Convert roof pitch to angle"
+    }
+  ]
+}
