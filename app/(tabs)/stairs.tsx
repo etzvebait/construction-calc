@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../constants/colors';
 import { Card } from '../../components/ui/Card';
@@ -16,6 +17,9 @@ export default function StairsScreen() {
   const [totalRise, setTotalRise] = useState('');
   const [treadDepth, setTreadDepth] = useState('');
   const [headroom, setHeadroom] = useState('');
+
+  const treadRef = useRef<TextInput>(null);
+  const headroomRef = useRef<TextInput>(null);
 
   const riseMm = parseLength(totalRise);
   const treadMm = parseLength(treadDepth);
@@ -37,20 +41,27 @@ export default function StairsScreen() {
             onChangeText={setTotalRise}
             unitLabel={lengthLabel}
             hint={isImperial ? 'Enter decimal feet, e.g. 9 = 9\'' : 'Enter meters'}
+            returnKeyType="next"
+            onSubmitEditing={() => treadRef.current?.focus()}
           />
           <InputField
+            ref={treadRef}
             label="Tread Depth"
             value={treadDepth}
             onChangeText={setTreadDepth}
             unitLabel={lengthLabel}
             hint={isImperial ? 'Min 10" → 0.833 ft' : 'Min 254 mm'}
+            returnKeyType="next"
+            onSubmitEditing={() => headroomRef.current?.focus()}
           />
           <InputField
+            ref={headroomRef}
             label="Headroom Clearance (optional)"
             value={headroom}
             onChangeText={setHeadroom}
             unitLabel={lengthLabel}
             hint={isImperial ? 'Min 6\'8\" → 6.667 ft' : 'Min 2.032 m'}
+            returnKeyType="done"
           />
         </Card>
 

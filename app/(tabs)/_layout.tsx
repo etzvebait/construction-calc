@@ -115,6 +115,7 @@ export default function TabLayout() {
       <Tabs.Screen name="roofing/area"      options={{ href: null }} />
       <Tabs.Screen name="roofing/hip-ridge" options={{ href: null }} />
       <Tabs.Screen name="projects/new"      options={{ href: null }} />
+      <Tabs.Screen name="projects/draw"     options={{ href: null }} />
       <Tabs.Screen name="projects/[id]"     options={{ href: null }} />
     </Tabs>
   );

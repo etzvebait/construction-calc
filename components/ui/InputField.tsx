@@ -13,17 +13,23 @@ interface InputFieldProps {
   keyboardType?: 'numeric' | 'decimal-pad' | 'default';
   style?: ViewStyle;
   hint?: string;
+  onSubmitEditing?: () => void;
+  returnKeyType?: 'done' | 'next' | 'go' | 'search' | 'send';
 }
 
-export function InputField({
-  label, value, onChangeText, unitLabel, placeholder,
-  keyboardType = 'decimal-pad', style, hint,
-}: InputFieldProps) {
+export const InputField = React.forwardRef<TextInput, InputFieldProps>(function InputField(
+  {
+    label, value, onChangeText, unitLabel, placeholder,
+    keyboardType = 'decimal-pad', style, hint, onSubmitEditing, returnKeyType = 'done',
+  },
+  ref,
+) {
   return (
     <View style={[styles.container, style]}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.inputRow}>
         <TextInput
+          ref={ref}
           style={styles.input}
           value={value}
           onChangeText={onChangeText}
@@ -31,6 +37,9 @@ export function InputField({
           placeholderTextColor={Colors.textMuted}
           keyboardType={keyboardType}
           selectTextOnFocus
+          returnKeyType={returnKeyType}
+          onSubmitEditing={onSubmitEditing}
+          blurOnSubmit={returnKeyType !== 'next'}
         />
         {unitLabel ? (
           <View style={styles.badge}>
@@ -41,7 +50,7 @@ export function InputField({
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {

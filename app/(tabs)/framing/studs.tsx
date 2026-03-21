@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
@@ -29,6 +30,7 @@ export default function StudsScreen() {
 
   const [wallLength, setWallLength] = useState('');
   const [ocKey, setOcKey] = useState<string>('16"');
+  const wallHeightRef = useRef<TextInput>(null);
   const [lumberKey, setLumberKey] = useState<string>('2x4');
   const [wallHeight, setWallHeight] = useState('');
 
@@ -52,6 +54,8 @@ export default function StudsScreen() {
             value={wallLength}
             onChangeText={setWallLength}
             unitLabel={lengthLabel}
+            returnKeyType="next"
+            onSubmitEditing={() => wallHeightRef.current?.focus()}
           />
           <Text style={styles.sectionLabel}>LUMBER SIZE</Text>
           <Toggle options={LUMBER_OPTIONS} value={lumberKey} onChange={setLumberKey} />
@@ -60,11 +64,13 @@ export default function StudsScreen() {
           <Toggle options={OC_OPTIONS} value={ocKey} onChange={setOcKey} />
           <Text style={styles.sectionLabel} />
           <InputField
+            ref={wallHeightRef}
             label="Wall Height (optional)"
             value={wallHeight}
             onChangeText={setWallHeight}
             unitLabel={lengthLabel}
             hint={`Default: ${system === 'imperial' ? "8'" : "2.438 m"}`}
+            returnKeyType="done"
           />
         </Card>
 

@@ -20,5 +20,6 @@ export const PINNABLE_ROUTES: Record<string, PinnableRoute> = {
   '/roofing/area':      { label: 'Roof Area',     icon: '🏚', navRoute: '/(tabs)/roofing/area' },
   '/roofing/hip-ridge': { label: 'Hip & Ridge',   icon: '🔺', navRoute: '/(tabs)/roofing/hip-ridge' },
   '/projects':          { label: 'Projects',      icon: '📁', navRoute: '/(tabs)/projects' },
+  '/projects/draw':     { label: 'Project Sketch', icon: '✏️', navRoute: '/(tabs)/projects/draw' },
   '/settings':          { label: 'Settings',      icon: '⚙️', navRoute: '/(tabs)/settings' },
 };

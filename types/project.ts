@@ -5,6 +5,7 @@ export interface Project {
   name: string;
   description: string;
   color: string;
+  projectType: string;
   createdAt: string;
   updatedAt: string;
 }

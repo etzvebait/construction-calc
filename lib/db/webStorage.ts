@@ -63,4 +63,15 @@ export const webDb = {
   deleteResult(id: string) {
     setStore('saved_results', getStore('saved_results').filter((r) => r.id !== id));
   },
+
+  // Sketch
+  getSketch(id: string): string | null {
+    return getStore('projects').find((p) => p.id === id)?.sketch_json ?? null;
+  },
+  saveSketch(id: string, json: string) {
+    const projects = getStore('projects').map((p) =>
+      p.id === id ? { ...p, sketch_json: json } : p
+    );
+    setStore('projects', projects);
+  },
 };

@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
@@ -39,6 +40,7 @@ export default function BlockingScreen() {
 
   const [wallLength, setWallLength] = useState('');
   const [wallHeight, setWallHeight] = useState('');
+  const wallHeightRef = useRef<TextInput>(null);
   const [ocKey, setOcKey] = useState('16"');
   const [lumberKey, setLumberKey] = useState('2x4');
   const [topPlates, setTopPlates] = useState('2');
@@ -69,9 +71,10 @@ export default function BlockingScreen() {
       <HeaderBar title="Blocking & Studs" showBack />
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.card}>
-          <InputField label="Wall Length" value={wallLength} onChangeText={setWallLength} unitLabel={lengthLabel} />
-          <InputField label="Wall Height" value={wallHeight} onChangeText={setWallHeight}
-            unitLabel={lengthLabel} hint={`Default: ${system === 'imperial' ? "8'" : "2.438 m"}`} />
+          <InputField label="Wall Length" value={wallLength} onChangeText={setWallLength} unitLabel={lengthLabel}
+            returnKeyType="next" onSubmitEditing={() => wallHeightRef.current?.focus()} />
+          <InputField ref={wallHeightRef} label="Wall Height" value={wallHeight} onChangeText={setWallHeight}
+            unitLabel={lengthLabel} hint={`Default: ${system === 'imperial' ? "8'" : "2.438 m"}`} returnKeyType="done" />
 
           <Text style={styles.sectionLabel}>LUMBER SIZE</Text>
           <Toggle options={LUMBER_OPTIONS} value={lumberKey} onChange={setLumberKey} />

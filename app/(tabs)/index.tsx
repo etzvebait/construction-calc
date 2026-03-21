@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Colors } from '../../constants/colors';
-import { Card } from '../../components/ui/Card';
+import { ProjectCard } from '../../components/ui/ProjectCard';
 import { useUnits } from '../../hooks/useUnits';
 import { useDatabase } from '../../hooks/useDatabase';
 import { useShortcutsStore } from '../../store/useShortcutsStore';
@@ -21,7 +21,7 @@ export default function HomeScreen() {
   const [projects, setProjects] = useState<Project[]>([]);
 
   const loadProjects = useCallback(async () => {
-    if (!db || !isReady) return;
+    if (!isReady) return;
     try { setProjects(await getAllProjects(db)); } catch {}
   }, [db, isReady]);
 
@@ -64,50 +64,25 @@ export default function HomeScreen() {
         )}
       </View>
 
-      {projects.length === 0 ? (
-        /* Empty state — just a clean add button, no "first project" copy */
+      <View style={styles.projectGrid}>
+        {displayed.map((p) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            onPress={() => router.push(`/(tabs)/projects/${p.id}` as any)}
+            onDelete={() => handleDelete(p)}
+          />
+        ))}
+        {/* Add Project card */}
         <TouchableOpacity
-          style={styles.addProjectEmpty}
+          style={styles.addCard}
           onPress={() => router.push('/(tabs)/projects/new')}
           activeOpacity={0.8}
         >
-          <Text style={styles.addProjectEmptyIcon}>＋</Text>
-          <Text style={styles.addProjectEmptyText}>Add Project</Text>
+          <Text style={styles.addCardIcon}>＋</Text>
+          <Text style={styles.addCardText}>Add Project</Text>
         </TouchableOpacity>
-      ) : (
-        <Card style={styles.projectCard}>
-          {displayed.map((p, i) => (
-            <View
-              key={p.id}
-              style={[styles.projectRow, i < displayed.length - 1 && styles.projectRowBorder]}
-            >
-              <View style={[styles.colorDot, { backgroundColor: p.color }]} />
-              <TouchableOpacity
-                style={styles.projectInfo}
-                onPress={() => router.push(`/(tabs)/projects/${p.id}` as any)}
-                activeOpacity={0.7}
-              >
-                <Text style={styles.projectName} numberOfLines={1}>{p.name}</Text>
-                <Text style={styles.projectDate}>
-                  {new Date(p.updatedAt).toLocaleDateString()}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.deleteBtn} onPress={() => handleDelete(p)}>
-                <Text style={styles.deleteBtnText}>×</Text>
-              </TouchableOpacity>
-            </View>
-          ))}
-
-          {/* Always-visible add row at the bottom of the list */}
-          <TouchableOpacity
-            style={styles.addProjectRow}
-            onPress={() => router.push('/(tabs)/projects/new')}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.addProjectRowText}>＋  Add Project</Text>
-          </TouchableOpacity>
-        </Card>
-      )}
+      </View>
 
       {/* ── Shortcuts ── */}
       <View style={styles.sectionRow}>
@@ -173,33 +148,24 @@ const styles = StyleSheet.create({
   },
   seeAll: { color: Colors.primary, fontSize: 12, fontWeight: '600' },
 
-  // ── projects empty ──
-  addProjectEmpty: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    backgroundColor: Colors.surface, borderRadius: 12,
-    borderWidth: 1, borderColor: Colors.border, borderStyle: 'dashed',
-    paddingVertical: 22, marginBottom: 24, gap: 8,
+  // ── projects grid ──
+  projectGrid: {
+    flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 24,
   },
-  addProjectEmptyIcon: { color: Colors.primary, fontSize: 22, fontWeight: '300' },
-  addProjectEmptyText: { color: Colors.primary, fontSize: 16, fontWeight: '600' },
-
-  // ── projects list ──
-  projectCard: { marginBottom: 8 },
-  projectRow: {
-    flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingHorizontal: 4,
+  addCard: {
+    width: 95,
+    height: 95,
+    backgroundColor: Colors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderStyle: 'dashed',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
-  projectRowBorder: { borderBottomWidth: 1, borderBottomColor: Colors.border },
-  colorDot: { width: 10, height: 10, borderRadius: 5, marginRight: 10 },
-  projectInfo: { flex: 1 },
-  projectName: { color: Colors.text, fontSize: 15, fontWeight: '600' },
-  projectDate: { color: Colors.textMuted, fontSize: 11, marginTop: 2 },
-  deleteBtn: { padding: 6, marginLeft: 4 },
-  deleteBtnText: { color: Colors.textMuted, fontSize: 20, lineHeight: 22, fontWeight: '300' },
-  addProjectRow: {
-    paddingTop: 12, paddingBottom: 2, alignItems: 'center',
-    borderTopWidth: 1, borderTopColor: Colors.border, marginTop: 4,
-  },
-  addProjectRowText: { color: Colors.primary, fontSize: 14, fontWeight: '600' },
+  addCardIcon: { color: Colors.primary, fontSize: 20, fontWeight: '300' },
+  addCardText: { color: Colors.primary, fontSize: 11, fontWeight: '600' },
 
   // ── shortcuts empty ──
   shortcutsEmpty: {

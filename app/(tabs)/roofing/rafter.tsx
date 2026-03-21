@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
@@ -21,6 +22,9 @@ const PITCH_OPTIONS = [
 
 export default function RafterScreen() {
   const { fmtLength, parseLength, lengthLabel, isImperial } = useUnits();
+
+  const customPitchRef = useRef<TextInput>(null);
+  const overhangRef = useRef<TextInput>(null);
 
   const [span, setSpan] = useState('');        // full building width
   const [pitchKey, setPitchKey] = useState('6');
@@ -48,21 +52,28 @@ export default function RafterScreen() {
             value={span}
             onChangeText={setSpan}
             unitLabel={lengthLabel}
+            returnKeyType="next"
+            onSubmitEditing={() => customPitchRef.current?.focus()}
           />
           <Text style={styles.sectionLabel}>ROOF PITCH</Text>
           <Toggle options={PITCH_OPTIONS} value={pitchKey} onChange={setPitchKey} />
           <InputField
+            ref={customPitchRef}
             label="Custom Pitch (rise per 12)"
             value={customPitch}
             onChangeText={setCustomPitch}
             placeholder="e.g. 6"
             hint="Overrides preset above"
+            returnKeyType="next"
+            onSubmitEditing={() => overhangRef.current?.focus()}
           />
           <InputField
+            ref={overhangRef}
             label="Overhang (optional)"
             value={overhang}
             onChangeText={setOverhang}
             unitLabel={lengthLabel}
+            returnKeyType="done"
           />
         </Card>
 

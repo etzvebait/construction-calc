@@ -4,9 +4,16 @@ CREATE TABLE IF NOT EXISTS projects (
   name TEXT NOT NULL,
   description TEXT DEFAULT '',
   color TEXT DEFAULT '#4f8ef7',
+  project_type TEXT DEFAULT 'house',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );`;
+
+export const ADD_PROJECT_TYPE_COLUMN = `
+ALTER TABLE projects ADD COLUMN project_type TEXT DEFAULT 'house';`;
+
+export const ADD_SKETCH_COLUMN = `
+ALTER TABLE projects ADD COLUMN sketch_json TEXT DEFAULT NULL;`;
 
 export const CREATE_SAVED_RESULTS_TABLE = `
 CREATE TABLE IF NOT EXISTS saved_results (
@@ -28,4 +35,6 @@ export const MIGRATIONS = [
   CREATE_PROJECTS_TABLE,
   CREATE_SAVED_RESULTS_TABLE,
   CREATE_RESULTS_INDEX,
+  ADD_PROJECT_TYPE_COLUMN,
+  ADD_SKETCH_COLUMN,
 ];

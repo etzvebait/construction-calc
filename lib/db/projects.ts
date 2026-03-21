@@ -32,25 +32,26 @@ export async function getProject(db: SQLiteDB | null, id: string): Promise<Proje
 
 export async function createProject(
   db: SQLiteDB | null,
-  data: Pick<Project, 'name' | 'description' | 'color'>
+  data: Pick<Project, 'name' | 'description' | 'color' | 'projectType'>
 ): Promise<Project> {
   const now = new Date().toISOString();
   const id = uuid();
+  const projectType = data.projectType ?? 'house';
   if (isWeb) {
-    webDb.createProject({ id, name: data.name, description: data.description, color: data.color, created_at: now, updated_at: now });
+    webDb.createProject({ id, name: data.name, description: data.description, color: data.color, project_type: projectType, created_at: now, updated_at: now });
   } else {
     await db!.runAsync(
-      'INSERT INTO projects (id, name, description, color, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-      [id, data.name, data.description, data.color, now, now]
+      'INSERT INTO projects (id, name, description, color, project_type, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [id, data.name, data.description, data.color, projectType, now, now]
     );
   }
-  return { id, ...data, createdAt: now, updatedAt: now };
+  return { id, ...data, projectType, createdAt: now, updatedAt: now };
 }
 
 export async function updateProject(
   db: SQLiteDB | null,
   id: string,
-  data: Partial<Pick<Project, 'name' | 'description' | 'color'>>
+  data: Partial<Pick<Project, 'name' | 'description' | 'color' | 'projectType'>>
 ): Promise<void> {
   const now = new Date().toISOString();
   if (isWeb) {
@@ -58,6 +59,7 @@ export async function updateProject(
       ...(data.name !== undefined && { name: data.name }),
       ...(data.description !== undefined && { description: data.description }),
       ...(data.color !== undefined && { color: data.color }),
+      ...(data.projectType !== undefined && { project_type: data.projectType }),
       updated_at: now,
     });
     return;
@@ -67,6 +69,7 @@ export async function updateProject(
   if (data.name !== undefined) { sets.push('name = ?'); values.push(data.name); }
   if (data.description !== undefined) { sets.push('description = ?'); values.push(data.description); }
   if (data.color !== undefined) { sets.push('color = ?'); values.push(data.color); }
+  if (data.projectType !== undefined) { sets.push('project_type = ?'); values.push(data.projectType); }
   sets.push('updated_at = ?');
   values.push(now, id);
   await db!.runAsync(`UPDATE projects SET ${sets.join(', ')} WHERE id = ?`, values);
@@ -136,12 +139,29 @@ export async function deleteResult(db: SQLiteDB | null, id: string): Promise<voi
   await db!.runAsync('DELETE FROM saved_results WHERE id = ?', [id]);
 }
 
+export async function getSketch(db: SQLiteDB | null, projectId: string): Promise<string | null> {
+  if (isWeb) return webDb.getSketch(projectId);
+  const row = await db!.getFirstAsync<any>(
+    'SELECT sketch_json FROM projects WHERE id = ?', [projectId]
+  );
+  return row?.sketch_json ?? null;
+}
+
+export async function saveSketch(db: SQLiteDB | null, projectId: string, json: string): Promise<void> {
+  if (isWeb) { webDb.saveSketch(projectId, json); return; }
+  await db!.runAsync(
+    'UPDATE projects SET sketch_json = ?, updated_at = ? WHERE id = ?',
+    [json, new Date().toISOString(), projectId]
+  );
+}
+
 function rowToProject(row: any): Project {
   return {
     id: row.id,
     name: row.name,
     description: row.description ?? '',
     color: row.color ?? '#4f8ef7',
+    projectType: row.project_type ?? 'house',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

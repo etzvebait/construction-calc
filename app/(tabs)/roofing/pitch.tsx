@@ -52,6 +52,7 @@ export default function PitchScreen() {
               placeholder="e.g. 6"
               hint="Enter rise — e.g. 6 for 6:12"
               style={{ marginTop: 16 }}
+              returnKeyType="done"
             />
           ) : (
             <InputField
@@ -62,6 +63,7 @@ export default function PitchScreen() {
               unitLabel="°"
               hint="Enter angle in degrees"
               style={{ marginTop: 16 }}
+              returnKeyType="done"
             />
           )}
         </Card>

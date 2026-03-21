@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
@@ -27,6 +28,9 @@ const PITCH_OPTIONS = [
 export default function RakeWallScreen() {
   const { fmtLength, parseLength, lengthLabel } = useUnits();
 
+  const studCountRef = useRef<TextInput>(null);
+  const customPitchRef = useRef<TextInput>(null);
+
   const [startHeight, setStartHeight] = useState('');
   const [studCountStr, setStudCountStr] = useState('');
   const [ocKey, setOcKey] = useState('16"');
@@ -54,23 +58,30 @@ export default function RakeWallScreen() {
             value={startHeight}
             onChangeText={setStartHeight}
             unitLabel={lengthLabel}
+            returnKeyType="next"
+            onSubmitEditing={() => studCountRef.current?.focus()}
           />
           <InputField
+            ref={studCountRef}
             label="Number of Studs"
             value={studCountStr}
             onChangeText={setStudCountStr}
             keyboardType="numeric"
+            returnKeyType="next"
+            onSubmitEditing={() => customPitchRef.current?.focus()}
           />
           <Text style={styles.sectionLabel}>OC SPACING</Text>
           <Toggle options={OC_OPTIONS} value={ocKey} onChange={setOcKey} />
           <Text style={styles.sectionLabel}>ROOF PITCH</Text>
           <Toggle options={PITCH_OPTIONS} value={pitchKey} onChange={setPitchKey} />
           <InputField
+            ref={customPitchRef}
             label="Custom Pitch (rise per 12)"
             value={customPitch}
             onChangeText={setCustomPitch}
             placeholder="e.g. 6"
             hint="Overrides preset selection above"
+            returnKeyType="done"
           />
         </Card>
 

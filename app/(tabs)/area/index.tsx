@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
-  ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert,
+  ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, TextInput,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Colors } from '../../../constants/colors';
@@ -33,6 +33,14 @@ export default function AreaScreen() {
   const { system, fmtArea, fmtLength, parseLength, lengthLabel } = useUnits();
   const [shape, setShape] = useState<ShapeKey>('rectangle');
   const [inputs, setInputs] = useState<Record<string, string>>({});
+
+  // Refs for each possible field across all shapes
+  const bRef  = useRef<TextInput>(null);
+  const cRef  = useRef<TextInput>(null);
+  const heightRef = useRef<TextInput>(null);
+  const ohRef = useRef<TextInput>(null);
+  const cwRef = useRef<TextInput>(null);
+  const chRef = useRef<TextInput>(null);
 
   function setInput(key: string, val: string) {
     setInputs((prev) => ({ ...prev, [key]: val }));
@@ -91,29 +99,40 @@ export default function AreaScreen() {
         <Card style={styles.card}>
           {shape === 'triangle' && (
             <>
-              <InputField label="Side A" value={inputs.a ?? ''} onChangeText={(v) => setInput('a', v)} unitLabel={lengthLabel} />
-              <InputField label="Side B" value={inputs.b ?? ''} onChangeText={(v) => setInput('b', v)} unitLabel={lengthLabel} />
-              <InputField label="Side C" value={inputs.c ?? ''} onChangeText={(v) => setInput('c', v)} unitLabel={lengthLabel} />
+              <InputField label="Side A" value={inputs.a ?? ''} onChangeText={(v) => setInput('a', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => bRef.current?.focus()} />
+              <InputField ref={bRef} label="Side B" value={inputs.b ?? ''} onChangeText={(v) => setInput('b', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => cRef.current?.focus()} />
+              <InputField ref={cRef} label="Side C" value={inputs.c ?? ''} onChangeText={(v) => setInput('c', v)} unitLabel={lengthLabel}
+                returnKeyType="done" />
             </>
           )}
           {shape === 'square' && (
-            <InputField label="Side Length" value={inputs.side ?? ''} onChangeText={(v) => setInput('side', v)} unitLabel={lengthLabel} />
+            <InputField label="Side Length" value={inputs.side ?? ''} onChangeText={(v) => setInput('side', v)} unitLabel={lengthLabel}
+              returnKeyType="done" />
           )}
           {shape === 'rectangle' && (
             <>
-              <InputField label="Width" value={inputs.width ?? ''} onChangeText={(v) => setInput('width', v)} unitLabel={lengthLabel} />
-              <InputField label="Height / Length" value={inputs.height ?? ''} onChangeText={(v) => setInput('height', v)} unitLabel={lengthLabel} />
+              <InputField label="Width" value={inputs.width ?? ''} onChangeText={(v) => setInput('width', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => heightRef.current?.focus()} />
+              <InputField ref={heightRef} label="Height / Length" value={inputs.height ?? ''} onChangeText={(v) => setInput('height', v)} unitLabel={lengthLabel}
+                returnKeyType="done" />
             </>
           )}
           {(shape === 'pentagon' || shape === 'hexagon') && (
-            <InputField label="Side Length" value={inputs.side ?? ''} onChangeText={(v) => setInput('side', v)} unitLabel={lengthLabel} />
+            <InputField label="Side Length" value={inputs.side ?? ''} onChangeText={(v) => setInput('side', v)} unitLabel={lengthLabel}
+              returnKeyType="done" />
           )}
           {shape === 'lshape' && (
             <>
-              <InputField label="Outer Width" value={inputs.ow ?? ''} onChangeText={(v) => setInput('ow', v)} unitLabel={lengthLabel} />
-              <InputField label="Outer Height" value={inputs.oh ?? ''} onChangeText={(v) => setInput('oh', v)} unitLabel={lengthLabel} />
-              <InputField label="Cut Width" value={inputs.cw ?? ''} onChangeText={(v) => setInput('cw', v)} unitLabel={lengthLabel} />
-              <InputField label="Cut Height" value={inputs.ch ?? ''} onChangeText={(v) => setInput('ch', v)} unitLabel={lengthLabel} />
+              <InputField label="Outer Width" value={inputs.ow ?? ''} onChangeText={(v) => setInput('ow', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => ohRef.current?.focus()} />
+              <InputField ref={ohRef} label="Outer Height" value={inputs.oh ?? ''} onChangeText={(v) => setInput('oh', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => cwRef.current?.focus()} />
+              <InputField ref={cwRef} label="Cut Width" value={inputs.cw ?? ''} onChangeText={(v) => setInput('cw', v)} unitLabel={lengthLabel}
+                returnKeyType="next" onSubmitEditing={() => chRef.current?.focus()} />
+              <InputField ref={chRef} label="Cut Height" value={inputs.ch ?? ''} onChangeText={(v) => setInput('ch', v)} unitLabel={lengthLabel}
+                returnKeyType="done" />
             </>
           )}
         </Card>

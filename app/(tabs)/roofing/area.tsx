@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { TextInput } from 'react-native';
 import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
@@ -26,6 +27,8 @@ const WASTE_OPTIONS = [
 export default function RoofAreaScreen() {
   const { fmtArea, parseLength, lengthLabel } = useUnits();
 
+  const bLengthRef = useRef<TextInput>(null);
+
   const [bWidth, setBWidth] = useState('');
   const [bLength, setBLength] = useState('');
   const [pitchKey, setPitchKey] = useState('6');
@@ -46,8 +49,10 @@ export default function RoofAreaScreen() {
       <HeaderBar title="Roof Area & Sheathing" showBack />
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.card}>
-          <InputField label="Building Width" value={bWidth} onChangeText={setBWidth} unitLabel={lengthLabel} />
-          <InputField label="Building Length" value={bLength} onChangeText={setBLength} unitLabel={lengthLabel} />
+          <InputField label="Building Width" value={bWidth} onChangeText={setBWidth} unitLabel={lengthLabel}
+            returnKeyType="next" onSubmitEditing={() => bLengthRef.current?.focus()} />
+          <InputField ref={bLengthRef} label="Building Length" value={bLength} onChangeText={setBLength} unitLabel={lengthLabel}
+            returnKeyType="done" />
 
           <Text style={styles.sectionLabel}>ROOF PITCH</Text>
           <Toggle options={PITCH_OPTIONS} value={pitchKey} onChange={setPitchKey} />

@@ -32,7 +32,11 @@ export function useDatabase() {
         await database.execAsync('PRAGMA journal_mode = WAL;');
         await database.execAsync('PRAGMA foreign_keys = ON;');
         for (const migration of MIGRATIONS) {
-          await database.execAsync(migration);
+          try {
+            await database.execAsync(migration);
+          } catch {
+            // Migration already applied (e.g. column already exists)
+          }
         }
         dbInstance = database;
         if (mounted) {
