@@ -7,7 +7,6 @@ import { Colors } from '../../constants/colors';
 const VISIBLE_TABS = new Set([
   'index',
   'area/index',
-  'area/canvas',
   'framing/index',
   'stairs',
   'roofing/index',
@@ -82,10 +81,6 @@ export default function TabLayout() {
         options={{ title: 'Area', tabBarIcon: ({ color }) => <TabIcon icon="📐" /> }}
       />
       <Tabs.Screen
-        name="area/canvas"
-        options={{ title: 'Sketch', tabBarIcon: ({ color }) => <TabIcon icon="✏️" /> }}
-      />
-      <Tabs.Screen
         name="framing/index"
         options={{ title: 'Framing', tabBarIcon: ({ color }) => <TabIcon icon="🔨" /> }}
       />
@@ -107,6 +102,7 @@ export default function TabLayout() {
       />
 
       {/* Hidden screens — accessible via push navigation only */}
+      <Tabs.Screen name="area/canvas"       options={{ href: null }} />
       <Tabs.Screen name="framing/studs"     options={{ href: null }} />
       <Tabs.Screen name="framing/blocking"  options={{ href: null }} />
       <Tabs.Screen name="framing/rake-wall" options={{ href: null }} />

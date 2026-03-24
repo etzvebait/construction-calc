@@ -8,7 +8,7 @@ export interface PinnableRoute {
 
 export const PINNABLE_ROUTES: Record<string, PinnableRoute> = {
   '/area':              { label: 'Polygon Area',  icon: '📐', navRoute: '/(tabs)/area' },
-  '/area/canvas':       { label: 'Sketch',        icon: '✏️', navRoute: '/(tabs)/area/canvas' },
+
   '/framing':           { label: 'Framing',       icon: '🔨', navRoute: '/(tabs)/framing' },
   '/framing/studs':     { label: 'Stud Spacing',  icon: '🔩', navRoute: '/(tabs)/framing/studs' },
   '/framing/blocking':  { label: 'Blocking',      icon: '🧱', navRoute: '/(tabs)/framing/blocking' },

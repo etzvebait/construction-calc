@@ -2,7 +2,7 @@ import React, { useState, useMemo, useRef } from 'react';
 import {
   ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, TextInput,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+
 import { Colors } from '../../../constants/colors';
 import { Card } from '../../../components/ui/Card';
 import { InputField } from '../../../components/ui/InputField';
@@ -29,7 +29,6 @@ const SHAPES: Array<{ key: ShapeKey; label: string; icon: string }> = [
 ];
 
 export default function AreaScreen() {
-  const router = useRouter();
   const { system, fmtArea, fmtLength, parseLength, lengthLabel } = useUnits();
   const [shape, setShape] = useState<ShapeKey>('rectangle');
   const [inputs, setInputs] = useState<Record<string, string>>({});
@@ -72,11 +71,7 @@ export default function AreaScreen() {
 
   return (
     <View style={styles.container}>
-      <HeaderBar title="Polygon Area" right={
-        <TouchableOpacity onPress={() => router.push('/(tabs)/area/canvas')}>
-          <Text style={styles.canvasBtn}>Draw</Text>
-        </TouchableOpacity>
-      } />
+      <HeaderBar title="Polygon Area" />
       <ScrollView contentContainerStyle={styles.content}>
         {/* Shape selector */}
         <View style={styles.shapeRow}>
@@ -158,7 +153,6 @@ export default function AreaScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   content: { padding: 16, paddingBottom: 32 },
-  canvasBtn: { color: Colors.primary, fontWeight: '700', fontSize: 14 },
   shapeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
   shapeBtn: {
     backgroundColor: Colors.surface,
